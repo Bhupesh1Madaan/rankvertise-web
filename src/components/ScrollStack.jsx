@@ -34,14 +34,17 @@ const ScrollStack = () => {
         const cards = cardsWrapper.querySelectorAll('.scroll-stack-card');
         if (!cards.length) return;
 
-        // Clean initial GSAP setup matching your original architecture
+        const isMobile = window.innerWidth <= 768;
+        const offsetStep = isMobile ? 16 : 25;
+        const scrollDistance = isMobile ? "+=220% top" : "+=300% top";
+
         const ctx = gsap.context(() => {
             const mainTimeline = gsap.timeline({
                 scrollTrigger: {
                     trigger: master,
                     start: "top top",
-                    end: "+=300% top",
-                    scrub: 1.2,
+                    end: scrollDistance,
+                    scrub: 1,
                     pin: true,
                     anticipatePin: 1,
                     invalidateOnRefresh: true,
@@ -54,9 +57,9 @@ const ScrollStack = () => {
                 const prevCards = Array.from(cards).slice(0, index);
 
                 mainTimeline.fromTo(card,
-                    { y: "120vh" },
+                    { y: "110vh" },
                     {
-                        y: `${index * 25}px`,
+                        y: `${index * offsetStep}px`,
                         duration: 3,
                         ease: "power2.out"
                     },
@@ -64,9 +67,9 @@ const ScrollStack = () => {
                 );
 
                 prevCards.forEach((prevCard, pIdx) => {
-                    const pullFactor = (index - pIdx) * -6;
+                    const pullFactor = (index - pIdx) * (isMobile ? -4 : -6);
                     mainTimeline.to(prevCard, {
-                        y: `${pIdx * 25 + pullFactor}px`,
+                        y: `${pIdx * offsetStep + pullFactor}px`,
                         scale: 1 - (index - pIdx) * 0.02,
                         duration: 3,
                         ease: "power2.out"
@@ -76,7 +79,7 @@ const ScrollStack = () => {
         }, masterSectionRef);
 
         return () => ctx.revert();
-    }, []); // Empty dependency array ensures timeline is pinned ONLY once on page load
+    }, []);
 
     return (
         <div ref={masterSectionRef} className="scroll-stack-master">

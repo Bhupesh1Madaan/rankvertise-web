@@ -6,6 +6,7 @@ import { Navbar, Footer } from './components';
 import ScrollToTop from './components/ScrollToTop';
 import CanonicalSEO from './components/CanonicalSEO';
 import { DataProvider } from './context/DataContext';
+import PricingPage from './pages/PricingPage';
 import { initMobileOptimizer } from './utils/mobileOptimizer';
 import './ResponsiveMaster.css';
 
@@ -17,6 +18,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const PortfolioPage = lazy(() => import('./pages/PortfolioPage'));
 const LocationPage = lazy(() => import('./pages/LocationPage'));
 const AdminPortal = lazy(() => import('./pages/AdminPortal'));
+// const PricingPage = lazy(() => import('./pages/PricingPage'));
 
 function NotFound() {
   return (
@@ -65,6 +67,7 @@ function AnimatedRoutes() {
           <Route path="/about" element={<About />} />
           <Route path="/portfolio" element={<PortfolioPage />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/pricing" element={<PricingPage />} />
           <Route path="/portal-admin" element={<AdminPortal />} />
           <Route path="/services/:locationSlug" element={<LocationPage />} />
           <Route path="/:locationSlug" element={<LocationPage />} />

@@ -2,8 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrollReveal from './ScrollReveal';
-import LightRays from './LightRays'; 
-import heroImg from '../assets/image_1.jpg'; // <-- Import the image
+import LightRays from './LightRays';
+import teamHeroImg from '../assets/image_1.jpg';
 import './ScrollRevealHero.css';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -17,7 +17,10 @@ const ScrollRevealHero = () => {
     const visualFrameRef = useRef(null);
 
     useEffect(() => {
-        let ctx = gsap.context(() => {
+        const mm = gsap.matchMedia();
+
+        // Gate opening & pinned parallax sirf Desktop (> 768px) par chalega
+        mm.add("(min-width: 769px)", () => {
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: masterContainerRef.current,
@@ -43,7 +46,6 @@ const ScrollRevealHero = () => {
                 ease: "none"
             }, "+=0.2");
 
-            // Adds dynamic parallax zoom & fade-in to creative team image
             tl.fromTo(visualFrameRef.current, {
                 scale: 1.15,
                 opacity: 0.3,
@@ -54,10 +56,27 @@ const ScrollRevealHero = () => {
                 yPercent: 0,
                 ease: "power2.out"
             }, "+=0.1");
+        });
 
-        }, masterContainerRef);
+        // Mobile (<= 768px): No gate opening, subtle fade-in on scroll
+        mm.add("(max-width: 768px)", () => {
+            gsap.fromTo(visualFrameRef.current,
+                { opacity: 0, y: 24 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.7,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: section2ParallaxRef.current,
+                        start: "top 85%",
+                        once: true
+                    }
+                }
+            );
+        });
 
-        return () => ctx.revert();
+        return () => mm.revert();
     }, []);
 
     return (
@@ -74,14 +93,12 @@ const ScrollRevealHero = () => {
                         Welcome to the place where ideas transform into results. We're the Gen Z-powered, business-savvy creative agency helping brands break the scroll, break the rules, and break into culture.
                     </p>
                     <div className="hero-cta-wrapper">
-                        <a href="/contact" rel="noreferrer" className="hero-primary-btn">Free Audit →</a>
+                        <a href="https://www.rankvertise.in/portfolio" target="_blank" rel="noreferrer" className="hero-primary-btn">Free Audit →</a>
                     </div>
                 </div>
 
-                {/* GLASS SPLIT OVERLAY */}
+                {/* GLASS SPLIT OVERLAY (Hidden on Mobile via CSS) */}
                 <div className="glass-split-overlay">
-                    
-                    {/* LEFT PLATE */}
                     <div ref={leftGlassRef} className="glass-plate left-plate">
                         <div className="plate-spotlight-container left-spot">
                             <LightRays
@@ -98,7 +115,6 @@ const ScrollRevealHero = () => {
                         <div className="half-text left-text">RANKV</div>
                     </div>
 
-                    {/* RIGHT PLATE */}
                     <div ref={rightGlassRef} className="glass-plate right-plate">
                         <div className="plate-spotlight-container right-spot">
                             <LightRays
@@ -114,7 +130,6 @@ const ScrollRevealHero = () => {
                         </div>
                         <div className="half-text right-text">ERTISE</div>
                     </div>
-                    
                 </div>
             </div>
 
@@ -124,14 +139,14 @@ const ScrollRevealHero = () => {
                     <div className="text-narrative-block">
                         <p className="s2-tagline">Not Your Regular Digital Marketing Agency</p>
                         <ScrollReveal baseOpacity={0.15} textClassName="premium-reveal-paragraph">
-                            We build brands that look good, talk smart, and show up where it matters. We combined the speed of the internet with the discipline of business strategy to build a space where brands don't just survive, they thrive.
+                            We build brands that look good, talk smart, and show up where it matters. We combined the speed of the internet with the discipline of business strategy to build a space where brands don't just survive , they thrive.
                         </ScrollReveal>
                     </div>
                     <div ref={visualFrameRef} className="parallax-visual-wrap">
-                        <img 
-                            src={heroImg} 
-                            alt="Rankvertise Creative Campaign Team Working in Dark Ambient Agency Workspace" 
-                            className="dynamic-parallax-img" 
+                        <img
+                            src={teamHeroImg}
+                            alt="Rankvertise Creative Campaign Team"
+                            className="dynamic-parallax-img"
                         />
                     </div>
                 </div>

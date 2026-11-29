@@ -5,7 +5,6 @@ import './VideoOrigin.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Custom brand visual image (Aap apni direct link se replace kar sakte hain)
 const ORIGIN_BG_IMAGE = "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1600&auto=format&fit=crop";
 
 export default function VideoOrigin({ bgImage = ORIGIN_BG_IMAGE }) {
@@ -14,7 +13,10 @@ export default function VideoOrigin({ bgImage = ORIGIN_BG_IMAGE }) {
     const textContentRef = useRef(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
+        const mm = gsap.matchMedia();
+
+        // Desktop: Full pinned expansion
+        mm.add("(min-width: 769px)", () => {
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: triggerRef.current,
@@ -27,7 +29,6 @@ export default function VideoOrigin({ bgImage = ORIGIN_BG_IMAGE }) {
                 }
             });
 
-            // 1. Smooth Card Expand: chhota card se full viewport
             tl.fromTo(cardRef.current,
                 {
                     width: "82vw",
@@ -47,30 +48,58 @@ export default function VideoOrigin({ bgImage = ORIGIN_BG_IMAGE }) {
                 }
             );
 
-            // 2. Text Reveal Fade & Slide-in
             tl.fromTo(textContentRef.current,
                 { opacity: 0, y: 40 },
                 { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
                 "-=0.4"
             );
 
-            // 3. User ke upar scroll out karte hi smooth fade away
             tl.to([cardRef.current, textContentRef.current], {
                 opacity: 0.85,
                 duration: 0.5
             });
+        });
 
-        }, triggerRef);
+        // Mobile: Smooth reveal without pinning a 100vh blank background gap
+        mm.add("(max-width: 768px)", () => {
+            gsap.fromTo(cardRef.current,
+                { scale: 0.95, opacity: 0.85 },
+                {
+                    scale: 1,
+                    opacity: 1,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: triggerRef.current,
+                        start: "top 85%",
+                        end: "top 25%",
+                        scrub: 0.5
+                    }
+                }
+            );
 
-        return () => ctx.revert();
+            gsap.fromTo(textContentRef.current,
+                { opacity: 0, y: 24 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 0.7,
+                    ease: "power2.out",
+                    scrollTrigger: {
+                        trigger: cardRef.current,
+                        start: "top 75%",
+                        once: true
+                    }
+                }
+            );
+        });
+
+        return () => mm.revert();
     }, []);
 
     return (
         <div ref={triggerRef} className="video-origin-master">
             <div ref={cardRef} className="video-viewport-card">
-                
-                {/* HIGH PERFORMANCE BACKGROUND IMAGE */}
-                <div 
+                <div
                     className="origin-bg-image"
                     style={{
                         position: 'absolute',
@@ -83,10 +112,8 @@ export default function VideoOrigin({ bgImage = ORIGIN_BG_IMAGE }) {
                     }}
                 />
 
-                {/* HIGH CONTRAST DARK TINT OVERLAY */}
                 <div className="video-dark-tint" />
 
-                {/* EDITORIAL JOURNEY CONTENT */}
                 <div ref={textContentRef} className="origin-text-overlay-content">
                     <span className="origin-section-label">OUR JOURNEY , THE ORIGIN STORY</span>
 

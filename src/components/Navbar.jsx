@@ -27,7 +27,7 @@ const Navbar = ({
                 { label: "Home", to: "/" },
                 { label: "About Us", to: "/about" },
                 { label: "Free Growth Audit", to: "/contact" },
-                { label: "Plans & Pricing", to: "/contact" }
+                { label: "Plans & Pricing", to: "/pricing" }
             ]
         },
         {

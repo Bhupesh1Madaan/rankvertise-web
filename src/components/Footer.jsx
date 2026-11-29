@@ -177,7 +177,7 @@ const Footer = () => {
                                         
                                         <section>
                                             <h3>1. Ingestion & Data Collection</h3>
-                                            <p>Rankvertise collects information provided directly through inquiry forms, consultation workflows, and client onboarding communications. This includes your name, corporate email address, contact numbers, and website parameters.</p>
+                                            <p>Rankvertise collects information provided directly through inquiry forms, portfolio workflows, and client onboarding communications. This includes your name, corporate email address, contact numbers, and website parameters.</p>
                                         </section>
 
                                         <section>

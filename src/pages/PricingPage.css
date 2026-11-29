@@ -1,0 +1,277 @@
+.pricing-page-master {
+  background-color: #0b0203;
+  color: #f5ebe0;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ── HERO SECTION ── */
+.pricing-hero-section {
+  position: relative;
+  padding: 150px 6% 70px 6%;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.pricing-hero-glow {
+  position: absolute;
+  width: 520px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(128, 26, 36, 0.28) 0%, transparent 70%);
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.pricing-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 780px;
+}
+
+.pricing-gold-tag {
+  display: inline-block;
+  color: #d4a373;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.pricing-main-title {
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  color: #f5ebe0;
+  margin: 0 0 20px 0;
+}
+
+.pricing-sub-desc {
+  font-size: clamp(1rem, 1.5vw, 1.18rem);
+  line-height: 1.65;
+  color: rgba(245, 235, 224, 0.72);
+  margin: 0 auto;
+}
+
+/* ── CARDS GRID ── */
+.pricing-cards-section {
+  padding: 20px 6% 120px 6%;
+}
+
+.pricing-grid-container {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.pricing-tier-card {
+  position: relative;
+  background: linear-gradient(165deg, rgba(26, 5, 8, 0.95) 0%, rgba(11, 2, 3, 0.98) 100%);
+  border: 1px solid rgba(245, 235, 224, 0.1);
+  border-radius: 26px;
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  box-sizing: border-box;
+}
+
+.pricing-tier-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 163, 115, 0.35);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
+}
+
+/* Highlighted Middle Card (6 Months) */
+.pricing-tier-card.is-featured {
+  background: linear-gradient(165deg, #2a090e 0%, #140306 100%);
+  border: 1.5px solid #d4a373;
+  box-shadow: 0 25px 60px rgba(128, 26, 36, 0.35);
+}
+
+.pricing-top-badge {
+  position: absolute;
+  top: -13px;
+  right: 28px;
+  background-color: #d4a373;
+  color: #0b0203;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+
+.pricing-duration-pill {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #d4a373;
+  background: rgba(212, 163, 115, 0.1);
+  border: 1px solid rgba(212, 163, 115, 0.25);
+  padding: 5px 12px;
+  border-radius: 50px;
+  margin-bottom: 16px;
+}
+
+.pricing-plan-name {
+  font-size: 1.7rem;
+  font-weight: 900;
+  color: #f5ebe0;
+  margin: 0 0 14px 0;
+  letter-spacing: -0.5px;
+}
+
+.pricing-amount-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+}
+
+.pricing-price-val {
+  font-size: clamp(2.1rem, 3vw, 2.75rem);
+  font-weight: 900;
+  color: #f5ebe0;
+  line-height: 1.1;
+  letter-spacing: -1px;
+}
+
+.pricing-billing-note {
+  font-size: 0.85rem;
+  color: rgba(245, 235, 224, 0.6);
+}
+
+.pricing-plan-summary {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(245, 235, 224, 0.75);
+  margin: 0;
+}
+
+.pricing-divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(245, 235, 224, 0.1);
+  margin: 24px 0;
+}
+
+.pricing-features-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 32px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex-grow: 1;
+}
+
+.pricing-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: rgba(245, 235, 224, 0.88);
+}
+
+.pricing-check-icon {
+  color: #d4a373;
+  font-size: 0.85rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.pricing-card-footer {
+  margin-top: auto;
+}
+
+.pricing-cta-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 16px 24px;
+  border-radius: 50px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  box-sizing: border-box;
+}
+
+.btn-burgundy {
+  background-color: #801a24;
+  color: #f5ebe0;
+  box-shadow: 0 10px 25px rgba(128, 26, 36, 0.3);
+}
+
+.btn-burgundy:hover {
+  background-color: #9b222e;
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background-color: #d4a373;
+  color: #0b0203;
+  box-shadow: 0 12px 30px rgba(212, 163, 115, 0.3);
+}
+
+.btn-gold:hover {
+  background-color: #e2b485;
+  transform: translateY(-2px);
+}
+
+/* ── TABLET & MOBILE RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .pricing-grid-container {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pricing-hero-section {
+    padding: 115px 20px 44px 20px;
+  }
+
+  .pricing-main-title {
+    font-size: 2.15rem;
+  }
+
+  .pricing-sub-desc {
+    font-size: 0.96rem;
+  }
+
+  .pricing-cards-section {
+    padding: 16px 20px 72px 20px;
+  }
+
+  .pricing-tier-card {
+    padding: 32px 22px;
+    border-radius: 22px;
+  }
+
+  .pricing-plan-name {
+    font-size: 1.5rem;
+  }
+
+  .pricing-price-val {
+    font-size: 2.1rem;
+  }
+}

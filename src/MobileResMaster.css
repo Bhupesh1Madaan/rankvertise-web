@@ -3,24 +3,21 @@
    ========================================================================== */
 
 @media (max-width: 768px) {
-  /* Prevent any media or canvases from breaking container layout */
-  video, 
-  canvas, 
+  video,
+  canvas,
   iframe {
     max-width: 100% !important;
     box-sizing: border-box !important;
     will-change: auto !important;
   }
 
-  /* Card and Bento Container bounds */
   .stack-service-desc {
     max-height: none !important;
     overflow-y: visible !important;
   }
 
-  /* Orbit Showcase scaling without horizonal drag */
   .orbit-showcase-section {
-    padding: 50px 14px !important;
+    padding: 50px 16px !important;
     overflow: hidden !important;
     width: 100% !important;
   }
@@ -29,8 +26,7 @@
     max-height: 360px !important;
   }
 
-  /* Touch buttons and clickable zones ease */
-  button, 
+  button,
   a {
     touch-action: manipulation;
   }

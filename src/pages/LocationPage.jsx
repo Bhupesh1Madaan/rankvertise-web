@@ -97,11 +97,11 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      {/* Bottom Consultation CTA */}
+      {/* Bottom portfolio CTA */}
       <section className="portfolio-cta-section">
         <div className="portfolio-cta-box">
           <h2>Ready to Scale Your Brand to These Numbers?</h2>
-          <p>Book a strategic consultation call with our core digital performance team today.</p>
+          <p>Book a strategic portfolio call with our core digital performance team today.</p>
           <a href="/contact" className="portfolio-primary-btn">Schedule Strategy Call ➔</a>
         </div>
       </section>

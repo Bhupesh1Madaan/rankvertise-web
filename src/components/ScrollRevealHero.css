@@ -26,7 +26,7 @@
 .panel-two {
     z-index: 3;
     background-color: #1a0508;
-    top: 100%; /* Pointer events collision fix */
+    top: 100%;
     display: flex;
     align-items: center;
     width: 100vw;
@@ -43,7 +43,6 @@
     z-index: 0;
 }
 
-/* LANDING SCREEN OVERLAY STACKING CONTROLLER */
 .glass-split-overlay {
     position: absolute;
     inset: 0;
@@ -54,28 +53,19 @@
     pointer-events: none;
 }
 
-/* ==========================================================================
-   GLOBAL SPOTLIGHT INTEGRATION STYLES
-   ========================================================================== */
 .plate-spotlight-container {
     position: absolute;
     top: 0;
-    width: 100vw; /* Strict viewport width for direct alignment project */
+    width: 100vw;
     height: 100vh;
     pointer-events: none;
     mix-blend-mode: screen;
-    opacity: 0.55; /* Balanced ambient light texture glow */
+    opacity: 0.55;
     z-index: 1;
 }
 
-/* Positioning canvas anchors back to central focus zones */
-.left-spot {
-    right: 0;
-}
-
-.right-spot {
-    left: 0;
-}
+.left-spot { right: 0; }
+.right-spot { left: 0; }
 
 .glass-plate {
     position: relative;
@@ -90,7 +80,7 @@
 
 .half-text {
     position: relative;
-    z-index: 2; /* Text spotlight layers ke upar visually sharp dikhega */
+    z-index: 2;
     font-size: clamp(3rem, 10vw, 8rem);
     font-weight: 900;
     letter-spacing: -2px;
@@ -98,33 +88,11 @@
     user-select: none;
 }
 
-/* ==========================================================================
-   TEXT CONTENT & CTA LAYOUTS
-   ========================================================================== */
-.left-plate {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-}
+.left-plate { display: flex; justify-content: flex-end; align-items: center; }
+.right-plate { display: flex; justify-content: flex-start; align-items: center; }
 
-.right-plate {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-}
-
-.left-text {
-    color: #f5ebe0;
-    text-align: right;
-    width: 100%;
-}
-
-.right-text {
-    color: transparent;
-    -webkit-text-stroke: 2px #f5ebe0;
-    text-align: left;
-    width: 100%;
-}
+.left-text { color: #f5ebe0; text-align: right; width: 100%; }
+.right-text { color: transparent; -webkit-text-stroke: 2px #f5ebe0; text-align: left; width: 100%; }
 
 .reveal-content-box {
     position: relative;
@@ -181,9 +149,6 @@
     box-shadow: 0 15px 30px rgba(128, 26, 36, 0.4);
 }
 
-/* ==========================================================================
-   PANEL TWO: SPLIT STORY & TEAM IMAGE LAYOUT
-   ========================================================================== */
 .parallax-inner-content {
     max-width: 1400px;
     width: 100%;
@@ -227,7 +192,6 @@
     white-space: pre-wrap;
 }
 
-/* VISUAL ELEMENT WRAPPER */
 .parallax-visual-wrap {
     position: relative;
     width: 100%;
@@ -238,61 +202,92 @@
     background-color: #0b0203;
 }
 
-.parallax-visual-wrap::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(26, 5, 8, 0.45) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 2;
-}
-
 .dynamic-parallax-img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
-    will-change: transform, filter;
-    transition: filter 0.5s ease-out;
 }
 
-.parallax-visual-wrap:hover .dynamic-parallax-img {
-    filter: brightness(1.08) contrast(1.02);
-}
-
-/* ==========================================================================
-   RESPONSIVE MEDIA QUERIES (Split configuration adjustments)
-   ========================================================================== */
 @media (max-width: 1024px) {
     .parallax-inner-content {
         grid-template-columns: 1fr;
-        gap: 40px;
-        padding-top: 40px;
-        padding-bottom: 40px;
-    }
-    
-    .parallax-visual-wrap {
-        max-width: 700px;
-        margin: 0 auto;
-        aspect-ratio: 1.5;
+        gap: 36px;
     }
 }
 
+/* ── MOBILE RESPONSIVE: NO GATE OPENING & NO FULL-SCREEN EMPTY HEIGHT ── */
 @media (max-width: 768px) {
-    .half-text {
-        font-size: clamp(2rem, 15vw, 4.5rem);
+    .master-scroll-wrapper {
+        height: auto !important;
+        min-height: auto !important;
+        overflow: visible !important;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Gate overlay completely hidden on mobile */
+    .glass-split-overlay {
+        display: none !important;
+    }
+
+    .section-viewport {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+    }
+
+    .panel-one {
+        padding: 110px 20px 64px 20px !important;
     }
 
     .reveal-content-box {
-        padding: 0 20px;
+        opacity: 1 !important;
+        transform: none !important;
+        padding: 0 !important;
+    }
+
+    .hero-subheadline {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+        margin-bottom: 14px;
+    }
+
+    .hero-tagline {
+        font-size: 2.1rem;
+        margin-bottom: 16px;
+    }
+
+    .hero-desc {
+        font-size: 0.98rem;
+        margin-bottom: 28px;
+    }
+
+    .panel-two {
+        padding: 56px 20px !important;
+    }
+
+    .parallax-inner-content {
+        grid-template-columns: 1fr;
+        padding: 0 !important;
+        gap: 28px;
+    }
+
+    .s2-tagline {
+        font-size: 0.82rem;
+        margin-bottom: 14px;
     }
 
     .premium-reveal-paragraph {
-        font-size: clamp(1.2rem, 4.2vw, 1.8rem) !important;
+        font-size: 1.35rem !important;
         line-height: 1.4 !important;
     }
 
     .parallax-visual-wrap {
         aspect-ratio: 16 / 10;
+        border-radius: 16px;
     }
 }

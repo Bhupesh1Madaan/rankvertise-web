@@ -7,7 +7,6 @@ const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || "YOU
 const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "YOUR_UNSIGNED_PRESET";
 
 // SHA-256 hash of "rank2026"
-// generated via: crypto.subtle.digest('SHA-256', new TextEncoder().encode('rank2026'))
 const DEFAULT_PIN_HASH = "8b51d8b6ec42da6bf807bbf9e472659e3ddcbf0a9fa93e9ad549cc44f8087968";
 const EXPECTED_PIN_HASH = import.meta.env.VITE_ADMIN_PIN_HASH || DEFAULT_PIN_HASH;
 
@@ -223,6 +222,118 @@ export default function AdminPortal() {
     }
   ]);
 
+  // ── 8. PRICING PAGE STATE (3M / 6M / 1Y) ──
+  const [pricingData, setPricingData] = useState({
+    tag: "TRANSPARENT INVESTMENT",
+    headline: "Built for Compounding Growth.",
+    subheadline: "Choose a growth horizon that matches your ambition. Every tier combines creative velocity, paid acquisition, and search dominance under one dedicated team.",
+    plans: [
+      {
+        id: "3-months",
+        duration: "3 MONTHS",
+        name: "Growth Launchpad",
+        price: "₹45,000",
+        billingNote: "per month • billed quarterly",
+        badge: "",
+        highlighted: false,
+        summary: "Ideal for brands establishing a sharp digital footprint and testing high-converting acquisition channels.",
+        features: [
+          "Complete Brand & Competitor Audit",
+          "Social Media Management (12 Posts + 8 Reels / mo)",
+          "Foundational Technical & On-Page SEO",
+          "Meta Ads Campaign Setup & Management",
+          "High-Converting Landing Page / Website Optimization",
+          "Bi-Weekly Performance & ROI Reports"
+        ],
+        ctaText: "Start 3-Month Sprint ➔",
+        ctaLink: "/portfolio"
+      },
+      {
+        id: "6-months",
+        duration: "6 MONTHS",
+        name: "Scale Engine",
+        price: "₹38,000",
+        billingNote: "per month • billed half-yearly",
+        badge: "MOST POPULAR",
+        highlighted: true,
+        summary: "Our flagship full-funnel growth engine engineered to scale organic authority, viral reach, and profitable ROAS.",
+        features: [
+          "Everything in Growth Launchpad",
+          "Aggressive Social & Content (20 Posts + 15 Reels / mo)",
+          "Full-Stack SEO + High-Authority Backlink Building",
+          "Full-Funnel Meta & Google Ads Scaling",
+          "Custom Website / E-Commerce UI & Speed Revamp",
+          "Dedicated Growth Strategist & Weekly Syncs"
+        ],
+        ctaText: "Lock 6-Month Scale ➔",
+        ctaLink: "/portfolio"
+      },
+      {
+        id: "1-year",
+        duration: "1 YEAR",
+        name: "Market Dominance",
+        price: "₹32,000",
+        billingNote: "per month • billed annually",
+        badge: "BEST VALUE",
+        highlighted: false,
+        summary: "End-to-end digital takeover for ambitious brands looking to own their category across search, social, and web.",
+        features: [
+          "Everything in Scale Engine",
+          "Omnichannel Content Studio (Daily Posts + 25 Reels / mo)",
+          "Programmatic SEO & Category Keyword Dominance",
+          "Multi-Channel Paid Media (Meta, Google & YouTube)",
+          "Complete Custom Web Architecture + Ongoing Dev Support",
+          "Priority 24/7 Pod Access & Quarterly Brand Shoots"
+        ],
+        ctaText: "Claim Annual Partnership ➔",
+        ctaLink: "/portfolio"
+      }
+    ]
+  });
+
+  // ── 9. PORTFOLIO SHOWCASE STATE ──
+  const [portfolioData, setPortfolioData] = useState({
+    tag: "PROOF OF DOMINANCE",
+    headline: "Work That Breaks The Scroll.",
+    subheadline: "Explore our live campaign ecosystems. Scroll through each brand's growth telemetry on the left while inspecting their actual reels, ad creatives, social grids, and web builds on the right.",
+    clients: [
+      {
+        id: "veloura-skin",
+        indexLabel: "01",
+        brandName: "Veloura Botanicals",
+        industry: "D2C Skincare & Beauty",
+        liveUrl: "https://rankvertise.in",
+        summary: "Scaled monthly D2C revenue through founder-led hook reels, high-converting Meta creative sprints, and a headless storefront overhaul.",
+        metrics: [
+          { value: "5.4x", label: "Blended ROAS" },
+          { value: "4.2M+", label: "Organic Reel Views" },
+          { value: "-38%", label: "Customer Acquisition Cost" }
+        ],
+        deliverables: ["Viral Reels", "Meta Ads", "Shopify Headless", "Brand Grid"],
+        assets: [
+          {
+            id: "vb-1",
+            type: "reel",
+            title: "3-Sec Hook Reel: Dermatologist Myth-Bust",
+            statBadge: "1.8M Views",
+            aspectClass: "asset-tall",
+            mediaUrl: "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=900&auto=format&fit=crop",
+            caption: "Shot & edited in-house with retention hooks every 2.5 seconds."
+          },
+          {
+            id: "vb-2",
+            type: "post",
+            title: "Instagram Carousel: Ingredient Breakdown",
+            statBadge: "42K Saves",
+            aspectClass: "asset-square",
+            mediaUrl: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?q=80&w=900&auto=format&fit=crop",
+            caption: "7-slide educational swipe carousel driving 14% profile-to-store click rate."
+          }
+        ]
+      }
+    ]
+  });
+
   // Synchronize Google Sheet data into Component States
   useEffect(() => {
     if (data) {
@@ -247,27 +358,32 @@ export default function AdminPortal() {
       if (data.seo_locations_data) {
         try { setLocationsData(JSON.parse(data.seo_locations_data)); } catch (e) {}
       }
+      if (data.pricing_page_data) {
+        try { setPricingData(JSON.parse(data.pricing_page_data)); } catch (e) {}
+      }
+      if (data.portfolio_page_data) {
+        try { setPortfolioData(JSON.parse(data.portfolio_page_data)); } catch (e) {}
+      }
     }
   }, [data]);
 
-useEffect(() => {
-  const authSession = sessionStorage.getItem('admin_auth_token');
-  if (authSession === 'true') setIsAuthenticated(true);
-}, []);
+  useEffect(() => {
+    const authSession = sessionStorage.getItem('admin_auth_token');
+    if (authSession === 'true') setIsAuthenticated(true);
+  }, []);
 
-const handleLogin = (e) => {
-  e.preventDefault();
-  setLoginError('');
-  
-  // Direct text match (Bina hash ke test karne ke liye)
-  if (pinInput.trim() === "rank2026") {
-    setIsAuthenticated(true);
-    sessionStorage.setItem('admin_auth_token', 'true');
+  const handleLogin = (e) => {
+    e.preventDefault();
     setLoginError('');
-  } else {
-    setLoginError('Invalid Security PIN');
-  }
-};
+
+    if (pinInput.trim() === "rank2026") {
+      setIsAuthenticated(true);
+      sessionStorage.setItem('admin_auth_token', 'true');
+      setLoginError('');
+    } else {
+      setLoginError('Invalid Security PIN');
+    }
+  };
 
   const handleLogout = () => {
     sessionStorage.removeItem('admin_auth_token');
@@ -343,7 +459,7 @@ const handleLogin = (e) => {
       <div className="admin-navbar">
         <div>
           <h1>Rankvertise CMS Control Engine</h1>
-          <p>Live Dashboard for Home, About Us, Services, and Programmatic SEO Locations.</p>
+          <p>Live Dashboard for Home, About Us, Services, Pricing, Portfolio, and Programmatic SEO Locations.</p>
         </div>
         <button onClick={handleLogout} className="admin-logout-btn">Log Out</button>
       </div>
@@ -371,6 +487,12 @@ const handleLogin = (e) => {
         </button>
         <button className={activeTab === 'locations' ? 'active' : ''} onClick={() => setActiveTab('locations')}>
           7. SEO Locations Matrix
+        </button>
+        <button className={activeTab === 'pricing' ? 'active' : ''} onClick={() => setActiveTab('pricing')}>
+          8. Pricing Page
+        </button>
+        <button className={activeTab === 'portfolio' ? 'active' : ''} onClick={() => setActiveTab('portfolio')}>
+          9. Portfolio Showcase
         </button>
       </div>
 
@@ -1175,6 +1297,468 @@ const handleLogin = (e) => {
               onClick={() => saveSectionToSheet('seo_locations_data', locationsData)}
             >
               {savingKey === 'seo_locations_data' ? 'Saving...' : 'Save All SEO Locations to Sheet ➔'}
+            </button>
+          </div>
+        )}
+
+        {/* ── TAB 8: PRICING PAGE ── */}
+        {activeTab === 'pricing' && (
+          <div className="admin-section-box">
+            <h3>Pricing Page Packages (3M / 6M / 1Y)</h3>
+
+            <div className="admin-edit-row-card" style={{ marginBottom: '20px' }}>
+              <span className="admin-badge">Header Copy</span>
+              <input
+                type="text"
+                value={pricingData.tag}
+                onChange={(e) => setPricingData({ ...pricingData, tag: e.target.value })}
+                placeholder="Top Tagline"
+              />
+              <input
+                type="text"
+                value={pricingData.headline}
+                onChange={(e) => setPricingData({ ...pricingData, headline: e.target.value })}
+                placeholder="Main Headline"
+              />
+              <textarea
+                rows={2}
+                value={pricingData.subheadline}
+                onChange={(e) => setPricingData({ ...pricingData, subheadline: e.target.value })}
+                placeholder="Subheadline"
+              />
+            </div>
+
+            <div className="admin-cards-list">
+              {(pricingData.plans || []).map((plan, idx) => (
+                <div key={plan.id || idx} className="admin-edit-row-card">
+                  <span className="admin-badge">Package #{idx + 1} ({plan.duration})</span>
+                  <div className="admin-inline-split">
+                    <input
+                      type="text"
+                      value={plan.duration}
+                      onChange={(e) => {
+                        const u = [...pricingData.plans];
+                        u[idx].duration = e.target.value;
+                        setPricingData({ ...pricingData, plans: u });
+                      }}
+                      placeholder="Duration (e.g. 3 MONTHS)"
+                    />
+                    <input
+                      type="text"
+                      value={plan.badge}
+                      onChange={(e) => {
+                        const u = [...pricingData.plans];
+                        u[idx].badge = e.target.value;
+                        setPricingData({ ...pricingData, plans: u });
+                      }}
+                      placeholder="Badge (optional, e.g. MOST POPULAR)"
+                    />
+                  </div>
+                  <div className="admin-inline-split">
+                    <input
+                      type="text"
+                      value={plan.name}
+                      onChange={(e) => {
+                        const u = [...pricingData.plans];
+                        u[idx].name = e.target.value;
+                        setPricingData({ ...pricingData, plans: u });
+                      }}
+                      placeholder="Plan Name"
+                    />
+                    <input
+                      type="text"
+                      value={plan.price}
+                      onChange={(e) => {
+                        const u = [...pricingData.plans];
+                        u[idx].price = e.target.value;
+                        setPricingData({ ...pricingData, plans: u });
+                      }}
+                      placeholder="Price (e.g. ₹45,000)"
+                    />
+                  </div>
+                  <input
+                    type="text"
+                    value={plan.billingNote}
+                    onChange={(e) => {
+                      const u = [...pricingData.plans];
+                      u[idx].billingNote = e.target.value;
+                      setPricingData({ ...pricingData, plans: u });
+                    }}
+                    placeholder="Billing Note (e.g. per month • billed quarterly)"
+                  />
+                  <textarea
+                    rows={2}
+                    value={plan.summary}
+                    onChange={(e) => {
+                      const u = [...pricingData.plans];
+                      u[idx].summary = e.target.value;
+                      setPricingData({ ...pricingData, plans: u });
+                    }}
+                    placeholder="Short Plan Summary"
+                  />
+                  <label style={{ fontSize: '0.72rem', color: '#d4a373', fontWeight: 800 }}>
+                    INCLUDED SERVICES (One feature per line):
+                  </label>
+                  <textarea
+                    rows={5}
+                    value={(plan.features || []).join('\n')}
+                    onChange={(e) => {
+                      const u = [...pricingData.plans];
+                      u[idx].features = e.target.value.split('\n').filter((line) => line.trim() !== '');
+                      setPricingData({ ...pricingData, plans: u });
+                    }}
+                    placeholder="Enter each service on a new line"
+                  />
+                  <input
+                    type="text"
+                    value={plan.ctaText}
+                    onChange={(e) => {
+                      const u = [...pricingData.plans];
+                      u[idx].ctaText = e.target.value;
+                      setPricingData({ ...pricingData, plans: u });
+                    }}
+                    placeholder="Button Text"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <button
+              className="admin-save-section-btn"
+              disabled={savingKey === 'pricing_page_data'}
+              onClick={() => saveSectionToSheet('pricing_page_data', pricingData)}
+            >
+              {savingKey === 'pricing_page_data' ? 'Saving...' : 'Save Pricing Page to Sheet ➔'}
+            </button>
+          </div>
+        )}
+
+        {/* ── TAB 9: PORTFOLIO SHOWCASE ── */}
+        {activeTab === 'portfolio' && (
+          <div className="admin-section-box">
+            <div className="admin-subhead-row">
+              <h3>Portfolio Brand Showcases (Left Stats + Right Assets)</h3>
+              <button
+                className="admin-btn-secondary"
+                onClick={() => {
+                  const nextNum = (portfolioData.clients?.length || 0) + 1;
+                  setPortfolioData({
+                    ...portfolioData,
+                    clients: [
+                      ...(portfolioData.clients || []),
+                      {
+                        id: `client-${Date.now()}`,
+                        indexLabel: nextNum < 10 ? `0${nextNum}` : `${nextNum}`,
+                        brandName: "New Client Brand",
+                        industry: "D2C / SaaS",
+                        liveUrl: "https://rankvertise.in",
+                        summary: "Short summary of growth strategy and execution.",
+                        metrics: [
+                          { value: "4.5x", label: "ROAS" },
+                          { value: "+250%", label: "Organic Reach" },
+                          { value: "-30%", label: "CAC Drop" }
+                        ],
+                        deliverables: ["Reels", "Meta Ads", "SEO"],
+                        assets: [
+                          {
+                            id: `asset-${Date.now()}`,
+                            type: "post",
+                            title: "Campaign Creative #1",
+                            statBadge: "1.2M Reach",
+                            aspectClass: "asset-square",
+                            mediaUrl: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800",
+                            caption: "Campaign asset highlight."
+                          }
+                        ]
+                      }
+                    ]
+                  });
+                }}
+              >
+                + Add Brand Showcase
+              </button>
+            </div>
+
+            <div className="admin-edit-row-card" style={{ marginBottom: '20px' }}>
+              <span className="admin-badge">Portfolio Header Copy</span>
+              <input
+                type="text"
+                value={portfolioData.tag}
+                onChange={(e) => setPortfolioData({ ...portfolioData, tag: e.target.value })}
+                placeholder="Top Tag"
+              />
+              <input
+                type="text"
+                value={portfolioData.headline}
+                onChange={(e) => setPortfolioData({ ...portfolioData, headline: e.target.value })}
+                placeholder="Headline"
+              />
+              <textarea
+                rows={2}
+                value={portfolioData.subheadline}
+                onChange={(e) => setPortfolioData({ ...portfolioData, subheadline: e.target.value })}
+                placeholder="Subheadline"
+              />
+            </div>
+
+            <div className="admin-cards-list">
+              {(portfolioData.clients || []).map((client, cIdx) => (
+                <div key={client.id || cIdx} className="admin-edit-row-card">
+                  <div className="admin-inline-split">
+                    <span className="admin-badge">Brand #{cIdx + 1}: {client.brandName}</span>
+                    <button
+                      className="admin-delete-btn"
+                      onClick={() =>
+                        setPortfolioData({
+                          ...portfolioData,
+                          clients: portfolioData.clients.filter((_, i) => i !== cIdx)
+                        })
+                      }
+                    >
+                      Delete Brand
+                    </button>
+                  </div>
+
+                  <div className="admin-inline-split">
+                    <input
+                      type="text"
+                      value={client.brandName}
+                      onChange={(e) => {
+                        const u = [...portfolioData.clients];
+                        u[cIdx].brandName = e.target.value;
+                        setPortfolioData({ ...portfolioData, clients: u });
+                      }}
+                      placeholder="Brand Name"
+                    />
+                    <input
+                      type="text"
+                      value={client.industry}
+                      onChange={(e) => {
+                        const u = [...portfolioData.clients];
+                        u[cIdx].industry = e.target.value;
+                        setPortfolioData({ ...portfolioData, clients: u });
+                      }}
+                      placeholder="Industry"
+                    />
+                  </div>
+
+                  <textarea
+                    rows={2}
+                    value={client.summary}
+                    onChange={(e) => {
+                      const u = [...portfolioData.clients];
+                      u[cIdx].summary = e.target.value;
+                      setPortfolioData({ ...portfolioData, clients: u });
+                    }}
+                    placeholder="Brand Growth Summary"
+                  />
+
+                  <input
+                    type="text"
+                    value={(client.deliverables || []).join(', ')}
+                    onChange={(e) => {
+                      const u = [...portfolioData.clients];
+                      u[cIdx].deliverables = e.target.value.split(',').map((s) => s.trim()).filter(Boolean);
+                      setPortfolioData({ ...portfolioData, clients: u });
+                    }}
+                    placeholder="Deliverables (comma separated: Viral Reels, Meta Ads, SEO)"
+                  />
+
+                  <input
+                    type="text"
+                    value={client.liveUrl || ''}
+                    onChange={(e) => {
+                      const u = [...portfolioData.clients];
+                      u[cIdx].liveUrl = e.target.value;
+                      setPortfolioData({ ...portfolioData, clients: u });
+                    }}
+                    placeholder="Live Website / Instagram URL"
+                  />
+
+                  <label style={{ fontSize: '0.72rem', color: '#d4a373', fontWeight: 800 }}>
+                    3 GROWTH METRICS (Left Panel):
+                  </label>
+                  {(client.metrics || []).map((m, mIdx) => (
+                    <div key={mIdx} className="admin-inline-split">
+                      <input
+                        type="text"
+                        value={m.value}
+                        onChange={(e) => {
+                          const u = [...portfolioData.clients];
+                          u[cIdx].metrics[mIdx].value = e.target.value;
+                          setPortfolioData({ ...portfolioData, clients: u });
+                        }}
+                        placeholder="Stat (e.g. 5.4x)"
+                      />
+                      <input
+                        type="text"
+                        value={m.label}
+                        onChange={(e) => {
+                          const u = [...portfolioData.clients];
+                          u[cIdx].metrics[mIdx].label = e.target.value;
+                          setPortfolioData({ ...portfolioData, clients: u });
+                        }}
+                        placeholder="Label (e.g. Blended ROAS)"
+                      />
+                    </div>
+                  ))}
+
+                  <div className="admin-inline-split" style={{ marginTop: '12px' }}>
+                    <label style={{ fontSize: '0.75rem', color: '#d4a373', fontWeight: 800 }}>
+                      CREATIVE ASSETS (Posts, Reels, Ads, Web Shots):
+                    </label>
+                    <button
+                      className="admin-btn-secondary"
+                      onClick={() => {
+                        const u = [...portfolioData.clients];
+                        u[cIdx].assets = [
+                          ...(u[cIdx].assets || []),
+                          {
+                            id: `asset-${Date.now()}`,
+                            type: 'post',
+                            title: 'New Creative Asset',
+                            statBadge: '1.5M Reach',
+                            aspectClass: 'asset-square',
+                            mediaUrl: '',
+                            caption: 'Asset details here.'
+                          }
+                        ];
+                        setPortfolioData({ ...portfolioData, clients: u });
+                      }}
+                    >
+                      + Add Asset
+                    </button>
+                  </div>
+
+                  {(client.assets || []).map((asset, aIdx) => (
+                    <div
+                      key={asset.id || aIdx}
+                      style={{ background: '#0b0203', padding: '14px', borderRadius: '12px', marginTop: '10px' }}
+                    >
+                      <div className="admin-inline-split">
+                        <span className="admin-badge">Asset #{aIdx + 1}</span>
+                        <button
+                          className="admin-delete-btn"
+                          onClick={() => {
+                            const u = [...portfolioData.clients];
+                            u[cIdx].assets = u[cIdx].assets.filter((_, i) => i !== aIdx);
+                            setPortfolioData({ ...portfolioData, clients: u });
+                          }}
+                        >
+                          Remove Asset
+                        </button>
+                      </div>
+
+                      {asset.mediaUrl && (
+                        <img src={asset.mediaUrl} alt="Asset Preview" className="admin-card-preview-thumb" />
+                      )}
+
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={async (e) => {
+                          const file = e.target.files[0];
+                          if (!file) return;
+                          setStatusMsg(`Uploading asset #${aIdx + 1} for ${client.brandName}...`);
+                          try {
+                            const url = await uploadToCloudinary(file);
+                            const u = [...portfolioData.clients];
+                            u[cIdx].assets[aIdx].mediaUrl = url;
+                            setPortfolioData({ ...portfolioData, clients: u });
+                            setStatusMsg(`Asset #${aIdx + 1} uploaded to Cloudinary!`);
+                          } catch (err) {
+                            setStatusMsg("Upload failed: " + err.message);
+                          }
+                        }}
+                      />
+
+                      <input
+                        type="text"
+                        value={asset.mediaUrl}
+                        onChange={(e) => {
+                          const u = [...portfolioData.clients];
+                          u[cIdx].assets[aIdx].mediaUrl = e.target.value;
+                          setPortfolioData({ ...portfolioData, clients: u });
+                        }}
+                        placeholder="Cloudinary Image URL"
+                      />
+
+                      <div className="admin-inline-split">
+                        <select
+                          value={asset.type}
+                          onChange={(e) => {
+                            const u = [...portfolioData.clients];
+                            u[cIdx].assets[aIdx].type = e.target.value;
+                            setPortfolioData({ ...portfolioData, clients: u });
+                          }}
+                          style={{ padding: '10px', borderRadius: '8px', background: '#1a0508', color: '#f5ebe0', border: '1px solid rgba(245,235,224,0.2)' }}
+                        >
+                          <option value="reel">Reel / Video (9:16)</option>
+                          <option value="post">Social Post (1:1)</option>
+                          <option value="ad">Ad Creative</option>
+                          <option value="web">Web UI Screenshot</option>
+                        </select>
+
+                        <select
+                          value={asset.aspectClass}
+                          onChange={(e) => {
+                            const u = [...portfolioData.clients];
+                            u[cIdx].assets[aIdx].aspectClass = e.target.value;
+                            setPortfolioData({ ...portfolioData, clients: u });
+                          }}
+                          style={{ padding: '10px', borderRadius: '8px', background: '#1a0508', color: '#f5ebe0', border: '1px solid rgba(245,235,224,0.2)' }}
+                        >
+                          <option value="asset-square">Square Card</option>
+                          <option value="asset-tall">Tall Vertical (Reel)</option>
+                          <option value="asset-wide">Wide Banner (Web UI)</option>
+                        </select>
+                      </div>
+
+                      <div className="admin-inline-split">
+                        <input
+                          type="text"
+                          value={asset.title}
+                          onChange={(e) => {
+                            const u = [...portfolioData.clients];
+                            u[cIdx].assets[aIdx].title = e.target.value;
+                            setPortfolioData({ ...portfolioData, clients: u });
+                          }}
+                          placeholder="Asset Title"
+                        />
+                        <input
+                          type="text"
+                          value={asset.statBadge}
+                          onChange={(e) => {
+                            const u = [...portfolioData.clients];
+                            u[cIdx].assets[aIdx].statBadge = e.target.value;
+                            setPortfolioData({ ...portfolioData, clients: u });
+                          }}
+                          placeholder="Proof Badge (e.g. 1.8M Views)"
+                        />
+                      </div>
+
+                      <input
+                        type="text"
+                        value={asset.caption}
+                        onChange={(e) => {
+                          const u = [...portfolioData.clients];
+                          u[cIdx].assets[aIdx].caption = e.target.value;
+                          setPortfolioData({ ...portfolioData, clients: u });
+                        }}
+                        placeholder="Short Lightbox Caption"
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
+
+            <button
+              className="admin-save-section-btn"
+              disabled={savingKey === 'portfolio_page_data'}
+              onClick={() => saveSectionToSheet('portfolio_page_data', portfolioData)}
+            >
+              {savingKey === 'portfolio_page_data' ? 'Saving...' : 'Save Portfolio Showcase to Sheet ➔'}
             </button>
           </div>
         )}

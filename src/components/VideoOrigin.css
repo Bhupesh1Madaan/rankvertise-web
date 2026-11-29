@@ -16,28 +16,14 @@
     align-items: center;
     overflow: hidden;
     background-color: #1a0508;
-    /* Dark backup block if video buffers */
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
     will-change: width, height, border-radius, transform;
-}
-
-.origin-bg-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* Forces stretch geometry crop filling space */
-    transform: translate(-50%, -50%);
-    z-index: 1;
-    display: block;
 }
 
 .video-dark-tint {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to bottom, rgba(26, 5, 8, 0.4), rgba(26, 5, 8, 0.9));
+    background: linear-gradient(to bottom, rgba(26, 5, 8, 0.55), rgba(26, 5, 8, 0.92));
     z-index: 2;
 }
 
@@ -75,20 +61,42 @@
 .origin-sub-paragraph {
     font-size: clamp(1rem, 1.4vw, 1.25rem);
     line-height: 1.6;
-    color: rgba(245, 235, 224, 0.75);
+    color: rgba(245, 235, 224, 0.8);
     max-width: 750px;
 }
 
 @media (max-width: 768px) {
+    .video-origin-master {
+        height: auto !important;
+        min-height: auto !important;
+        padding: 48px 16px !important;
+    }
+
     .video-viewport-card {
-        width: 90vw !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        border-radius: 22px !important;
+        padding: 44px 22px !important;
     }
 
     .origin-text-overlay-content {
-        padding: 0 20px;
+        padding: 0 !important;
+    }
+
+    .origin-section-label {
+        font-size: 0.78rem;
+        margin-bottom: 14px;
     }
 
     .origin-main-paragraph {
-        font-size: clamp(1.2rem, 6vw, 1.8rem);
+        font-size: 1.45rem;
+        line-height: 1.35;
+        margin-bottom: 16px;
+    }
+
+    .origin-sub-paragraph {
+        font-size: 0.95rem;
+        line-height: 1.6;
     }
 }
