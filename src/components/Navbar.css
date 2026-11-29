@@ -150,6 +150,24 @@
 }
 
 @media (max-width: 768px) {
+    .logo-text {
+        display: none !important;
+    }
+
+    .logo-container img {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    .card-nav-top {
+        padding: 0 18px;
+    }
+
+    .card-nav-cta-button {
+        padding: 9px 18px;
+        font-size: 0.8rem;
+    }
+
     .card-nav-content {
         grid-template-columns: 1fr;
     }
